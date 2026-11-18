@@ -3,22 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sergio Anaya Sánchez | Científico de Datos & Engineer</title>
+    <title data-i18n="page.title">Sergio Anaya Sánchez | Científico de datos</title>
+    <meta name="description" content="Portafolio de Sergio Anaya Sánchez, científico de datos. Modelos y experimentos para comparar alternativas y decidir qué probar primero.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="portfolio.css?v=atlas-1">
     <link rel="icon" href="images/logo.png" type="image/png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Anti-flash: apply saved theme before first paint -->
     <script>(function(){const t=localStorage.getItem('theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');})()</script>
 </head>
-<body>
+<body class="portfolio">
 
     <nav class="navbar">
         <div class="container">
             <a href="#" class="logo">
-                <img src="images/logo.png" alt="SAS Logo" class="nav-logo">
+                <img src="images/logo.png" alt="" class="nav-logo"><span class="wordmark">Sergio Anaya</span>
             </a>
 
             <button id="hamburger" type="button" class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="primaryNav">
@@ -26,8 +28,8 @@
             </button>
 
             <div class="nav-links-text" id="primaryNav">
-                <a href="#profile" data-i18n="nav.profile">Trayectoria</a>
                 <a href="#projects" data-i18n="nav.projects">Proyectos</a>
+                <a href="#profile" data-i18n="nav.profile">Trayectoria</a>
                 <a href="#architecture" data-i18n="nav.architecture">Arquitectura</a>
                 <a href="#contact" data-i18n="nav.contact">Contacto</a>
             </div>
@@ -45,33 +47,266 @@
         </div>
     </nav>
 
-    <section class="hero hero--split">
+    <main>
+    <section class="hero atlas-mast">
         <div class="container">
-            <div class="hero-copy">
-                <img src="images/logo.png" alt="Sergio Anaya Sánchez Logo" class="hero-logo">
+            <div class="mast-kicker">
+                <span><span class="mast-label" data-i18n="atlas.portfolio">Portafolio</span> <b aria-hidden="true">/</b> <span data-i18n="hero.subtitle">Científico de datos</span></span>
                 <div class="opportunity-badge">
                     <span class="pulse-dot"></span>
                     <span data-i18n="hero.badge">Abierto a oportunidades</span>
                 </div>
-                <h1>Sergio Anaya Sánchez</h1>
-                <h2 data-i18n="hero.subtitle">Científico de Datos | Arquitectura Cloud & Optimización</h2>
-                <p class="hero-text" data-i18n="hero.text">Transformando datos complejos en soluciones escalables y valor de negocio tangible.</p>
+            </div>
+            <h1 class="atlas-name">Sergio Anaya <span>Sánchez</span></h1>
+            <div class="mast-foot">
+                <p class="hero-text" data-i18n="hero.text">Cuando no se puede probar todo, ayudo a los equipos a decidir por dónde empezar. Construyo modelos para comparar alternativas y diseño experimentos para distinguir una mejora real de una buena racha.</p>
                 <div class="cta-buttons">
-                    <a href="#projects" class="btn btn-primary" data-i18n="hero.cta.projects">Ver Proyectos</a>
-                    <div class="cv-wrapper">
-                        <a href="utils/Data_Scientist_Sergio_Anaya.pdf" download class="btn btn-secondary" data-i18n="hero.cta.cv">Descargar CV</a>
-                        <span class="cv-hint" data-i18n="hero.cv.hint">PDF — Actualizado 2025</span>
-                    </div>
+                    <a href="#projects" class="btn btn-primary" data-i18n="hero.cta.projects">Ver proyectos</a>
+                    <a href="#contact" class="btn btn-secondary" data-i18n="hero.cta.talk">Hablemos de tu proyecto</a>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- Decorative business-to-AI story, drawn natively in SVG: three
-                 recognisable data sources (fleet telemetry, business documents,
-                 analytics) send light signals that converge on a small geometric
-                 network, which offers three candidate paths and commits to one
-                 decision. Only geometry lives here; every colour and every timed
-                 step lives in style.css. The two wrappers stay the existing
-                 scroll-parallax and pointer-depth transform owners. -->
+    <section id="projects" class="projects atlas-projects">
+        <div class="container">
+            <div class="index-rule">
+                <h2 data-i18n="projects.title">Proyectos seleccionados</h2>
+                <span><span data-i18n="lab.homeCount">6 proyectos</span></span>
+            </div>
+            <a class="case-cover" href="supermercados.html">
+                <div class="plate-frame">
+                    <img class="retail-plate" src="images/retail-atlas-1440.webp" srcset="images/retail-atlas-768.webp 768w, images/retail-atlas-1440.webp 1440w" sizes="(max-width: 720px) 100vw, (max-width: 1330px) 92vw, 1190px" alt="" width="1440" height="960" fetchpriority="high" decoding="async">
+                </div>
+                <div class="case-cover-copy">
+                    <div class="case-kicker"><i></i><span data-i18n="atlas.cover">Caso interactivo · 01</span></div>
+                    <h3><span data-i18n="lab.title">¿Dónde abrir el próximo supermercado?</span></h3>
+                    <p><span data-i18n="lab.feature">Adapté el modelo de Huff para simular los efectos causales de una apertura con un límite de distancia: cuánta demanda cambia de tienda y cuántos hogares ganan acceso.</span></p>
+                    <span class="poster-link"><span data-i18n="lab.open">Probar el simulador</span> <b aria-hidden="true">↗</b></span>
+                </div>
+            </a>
+            <div class="case-index">
+                <article class="case-row reveal">
+                    <span class="case-id" aria-hidden="true">02</span>
+                    <div class="case-thumb"><img src="images/causal-fuel-flow.webp" alt="Depósito de combustible alimentando dos rutas que terminan en camiones cisterna junto a indicadores de nivel de combustible" data-i18n-alt="p4.alt" width="1280" height="720" loading="lazy" decoding="async"></div>
+                    <div class="case-story">
+                        <span class="tag" data-i18n="p4.tag">Inferencia Causal &amp; ML</span>
+                        <h3 data-i18n="p4.title">Causal Fillups</h3>
+                        <p data-i18n="p4.desc">Estudio qué intervenciones ayudan a reducir el robo de diésel en flotas. Combino experimentos aleatorizados, modelos logit y Thompson sampling para estimar sus efectos y elegir qué intervención probar después.</p>
+                    </div>
+                    <div class="case-action"><a href="#" data-open-modal="causalModal" class="btn-card">
+                        <span data-i18n="p4.btn">Ver Arquitectura</span> <i class="fa-solid fa-sitemap"></i>
+                    </a></div>
+                </article>
+                <article class="case-row reveal">
+                    <span class="case-id" aria-hidden="true">03</span>
+                    <div class="case-thumb"><img src="images/ysga-route-optimization.webp" alt="Mapa de calles de una ciudad con dos rutas vehiculares optimizadas que se encuentran en un nodo central" data-i18n-alt="p1.alt" width="1280" height="720" loading="lazy" decoding="async"></div>
+                    <div class="case-story">
+                        <span class="tag" data-i18n="p1.tag">R&amp;D y Optimización</span>
+                        <h3 data-i18n="p1.title">YSGA-PyRust</h3>
+                        <p data-i18n="p1.desc">Librería de optimización de rutas que conecta Python con Rust. Uso metaheurísticas y paralelismo en CUDA para explorar distintas soluciones al problema de enrutamiento de vehículos.</p>
+                    </div>
+                    <div class="case-action">
+                        <span class="tag project-availability" role="note" data-i18n-title="p1.availability.title" title="Código fuente privado; no hay demo pública en este sitio.">
+                            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                            <span data-i18n="p1.availability">Código privado</span>
+                        </span>
+                    </div>
+                </article>
+                <article class="case-row reveal">
+                    <span class="case-id" aria-hidden="true">04</span>
+                    <div class="case-thumb"><img src="images/fleet-telemetry.webp" alt="Tres vehículos de flota conectados mediante un nodo de red a un panel de gráfico de barras" data-i18n-alt="p2.alt" width="1280" height="720" loading="lazy" decoding="async"></div>
+                    <div class="case-story">
+                        <span class="tag" data-i18n="p2.tag">Logística Analytics &amp; AWS Serverless</span>
+                        <h3 data-i18n="p2.title">API Fleet 2.0</h3>
+                        <p data-i18n="p2.desc">Una arquitectura orientada a eventos procesa la telemetría de cada vehículo para que el equipo de monitoreo pueda consultar su historial.</p>
+                    </div>
+                    <div class="case-action"></div>
+                </article>
+                <article class="case-row reveal">
+                    <span class="case-id" aria-hidden="true">05</span>
+                    <div class="case-thumb"><img src="images/audit-document-flow.webp" alt="Documentos escaneados que avanzan entre filas de datos extraídos hacia una marca de verificación" data-i18n-alt="p3.alt" width="1280" height="720" loading="lazy" decoding="async"></div>
+                    <div class="case-story">
+                        <span class="tag" data-i18n="p3.tag">Automation</span>
+                        <h3 data-i18n="p3.title">Auditoría Inteligente</h3>
+                        <p data-i18n="p3.desc">Extraigo texto y campos de documentos con OCR y procesamiento de lenguaje para facilitar su revisión en auditorías comerciales.</p>
+                    </div>
+                    <div class="case-action"><a href="#" data-open-modal="auditModal" class="btn-card">
+                            <span data-i18n="p3.btn">Ver Arquitectura</span> <i class="fa-solid fa-sitemap"></i>
+                        </a></div>
+                </article>
+                <article class="case-row reveal">
+                    <span class="case-id" aria-hidden="true">06</span>
+                    <div class="case-thumb case-brand"><img src="images/brain_ds_logo.png" alt="Ilustración de marca de Brain DS con un hipopótamo junto al texto del mapeador empresarial sobre fondo blanco" data-i18n-alt="p5.alt" width="1672" height="941" loading="lazy" decoding="async"></div>
+                    <div class="case-story">
+                        <span class="tag" data-i18n="p5.tag">Datos y mapeo de conocimiento</span>
+                        <h3 data-i18n="p5.title">Brain DS</h3>
+                        <p data-i18n="p5.desc">Brain DS organiza fuentes de solo lectura en un grafo local de SQLite para rastrear de dónde viene un requisito de negocio y qué datos lo respaldan.</p>
+                    </div>
+                    <div class="case-action"><a href="https://github.com/Sechi42/brain_ds" target="_blank" rel="noopener noreferrer" class="btn-card">
+                            <span data-i18n="p5.btn">Ver código</span> <i class="fa-brands fa-github"></i>
+                        </a></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="profile" class="profile">
+        <div class="container">
+            <span class="folio-index" aria-hidden="true">02</span>
+            <h2 class="section-title reveal" data-i18n="profile.title">Trayectoria profesional</h2>
+
+            <div class="profile-layout">
+                <div class="profile-main">
+                    <ol class="profile-timeline" role="list" data-i18n-aria="profile.timeline.label" aria-label="Experiencia profesional, del rol más reciente al más antiguo">
+
+                        <!-- Current role: subtly dominant panel -->
+                        <li class="profile-entry profile-entry--current reveal">
+                            <div class="profile-entry-head">
+                                <p class="profile-date">
+                                    <time datetime="2026-07" data-i18n="profile.date.jul2026">Jul 2026</time>
+                                    <span class="profile-date-sep" aria-hidden="true">–</span>
+                                    <span data-i18n="profile.date.present">Presente</span>
+                                </p>
+                                <span class="profile-current" data-i18n="profile.current">Rol actual</span>
+                            </div>
+                            <h3 class="profile-role" data-i18n="profile.role.finvivir">Científico de Datos</h3>
+                            <p class="profile-org" data-i18n="profile.org.finvivir">Finvivir</p>
+                            <ul class="profile-domains" role="list" data-i18n-aria="profile.domains.label" aria-label="Áreas de práctica del rol actual">
+                                <li data-i18n="profile.finvivir.d1">Análisis espacial en microfinanzas</li>
+                            </ul>
+                        </li>
+
+                        <!-- Earlier roles: same rail, quieter weight -->
+                        <li class="profile-entry reveal">
+                            <div class="profile-entry-head">
+                                <p class="profile-date">
+                                    <time datetime="2024-12" data-i18n="profile.date.dec2024">Dic 2024</time>
+                                    <span class="profile-date-sep" aria-hidden="true">–</span>
+                                    <time datetime="2026-07" data-i18n="profile.date.jul2026">Jul 2026</time>
+                                </p>
+                            </div>
+                            <h3 class="profile-role" data-i18n="profile.role.topete">Científico de Datos Jr.</h3>
+                            <p class="profile-org" data-i18n="profile.org.topete">Grupo Topete</p>
+                            <p class="profile-desc" data-i18n="profile.desc.topete">Arquitectura de datos, segmentación con modelos de scoring e inferencia causal aplicada a decisiones operativas.</p>
+                        </li>
+
+                        <li class="profile-entry reveal">
+                            <div class="profile-entry-head">
+                                <p class="profile-date">
+                                    <time datetime="2024-11" data-i18n="profile.date.nov2024">Nov 2024</time>
+                                    <span class="profile-date-sep" aria-hidden="true">–</span>
+                                    <time datetime="2025-12" data-i18n="profile.date.dec2025">Dic 2025</time>
+                                </p>
+                            </div>
+                            <h3 class="profile-role" data-i18n="profile.role.outlier">AI Trainer</h3>
+                            <p class="profile-org" data-i18n="profile.org.outlier">Outlier</p>
+                        </li>
+
+                        <li class="profile-entry reveal">
+                            <div class="profile-entry-head">
+                                <p class="profile-date">
+                                    <time datetime="2023-08" data-i18n="profile.date.aug2023">Ago 2023</time>
+                                    <span class="profile-date-sep" aria-hidden="true">–</span>
+                                    <time datetime="2024-01" data-i18n="profile.date.jan2024">Ene 2024</time>
+                                </p>
+                            </div>
+                            <h3 class="profile-role" data-i18n="profile.role.cutonala">Asistente de Investigación</h3>
+                            <p class="profile-org" data-i18n="profile.org.cutonala">CUTonalá</p>
+                            <p class="profile-desc" data-i18n="profile.desc.cutonala">Protocolos de investigación y análisis estadístico de datos.</p>
+                        </li>
+
+                    </ol>
+                </div>
+
+                <!-- Education + verified credential column. On phones it
+                     follows the experience rail in DOM order; from 1024px it
+                     becomes the adjacent track of .profile-layout. The badge
+                     is the official 600x600 Credly artwork hosted locally, and
+                     the card links to its public verification page. Only the
+                     credential name and that link are asserted: no expiry or
+                     current-status claim is made. -->
+                <aside class="profile-aside" aria-labelledby="profile-aside-title">
+                    <h3 class="profile-aside-title" id="profile-aside-title" data-i18n="profile.aside.title">Formación y credenciales</h3>
+
+                    <ol class="profile-education" role="list" data-i18n-aria="profile.edu.label" aria-label="Formación académica, de la más reciente a la más antigua">
+
+                        <li class="profile-edu-entry profile-edu-entry--current reveal">
+                            <div class="profile-edu-head">
+                                <p class="profile-date">
+                                    <time datetime="2025-01" data-i18n="profile.date.jan2025">Ene 2025</time>
+                                    <span class="profile-date-sep" aria-hidden="true">–</span>
+                                    <time datetime="2027-01" data-i18n="profile.date.jan2027">Ene 2027</time>
+                                </p>
+                                <span class="profile-current" data-i18n="profile.edu.inprogress">En curso</span>
+                            </div>
+                            <h4 class="profile-edu-degree" data-i18n="profile.edu.master">Maestría en Ingeniería y Ciencia de Datos</h4>
+                            <p class="profile-edu-org" data-i18n="profile.edu.org.udeg">Universidad de Guadalajara</p>
+                        </li>
+
+                        <li class="profile-edu-entry reveal">
+                            <div class="profile-edu-head">
+                                <p class="profile-date">
+                                    <time datetime="2024-02" data-i18n="profile.date.feb2024">Feb 2024</time>
+                                    <span class="profile-date-sep" aria-hidden="true">–</span>
+                                    <time datetime="2024-09" data-i18n="profile.date.sep2024">Sep 2024</time>
+                                </p>
+                            </div>
+                            <h4 class="profile-edu-degree" data-i18n="profile.edu.bootcamp">Bootcamp Data Scientist</h4>
+                            <p class="profile-edu-org" data-i18n="profile.edu.org.tripleten">TripleTen</p>
+                        </li>
+
+                        <li class="profile-edu-entry reveal">
+                            <div class="profile-edu-head">
+                                <p class="profile-date">
+                                    <time datetime="2019-05" data-i18n="profile.date.may2019">May 2019</time>
+                                    <span class="profile-date-sep" aria-hidden="true">–</span>
+                                    <time datetime="2023-12" data-i18n="profile.date.dec2023">Dic 2023</time>
+                                </p>
+                            </div>
+                            <h4 class="profile-edu-degree" data-i18n="profile.edu.nano">Ingeniería en Nanotecnología</h4>
+                            <p class="profile-edu-org" data-i18n="profile.edu.org.udeg">Universidad de Guadalajara</p>
+                        </li>
+
+                    </ol>
+
+                    <div class="profile-credential reveal">
+                        <a class="profile-credential-link"
+                           href="https://www.credly.com/badges/f769a6ea-52d5-4275-9178-a3cfecdd7b80/linked_in_profile"
+                           target="_blank" rel="noopener noreferrer"
+                           data-i18n-aria="profile.credential.link.aria"
+                           aria-label="Verificar en Credly la credencial AWS Certified Cloud Practitioner de Sergio Anaya Sánchez (se abre en una pestaña nueva)">
+                            <img class="profile-credential-badge"
+                                 src="images/aws-cloud-practitioner.png"
+                                 alt="Insignia oficial de AWS Certified Cloud Practitioner emitida por Amazon Web Services Training and Certification a Sergio Anaya Sánchez"
+                                 data-i18n-alt="profile.credential.alt"
+                                 width="600" height="600" loading="lazy" decoding="async">
+                            <span class="profile-credential-copy">
+                                <span class="profile-credential-kind" data-i18n="profile.credential.kind">Certificación oficial</span>
+                                <span class="profile-credential-name" data-i18n="profile.credential.name">AWS Certified Cloud Practitioner</span>
+                                <span class="profile-credential-issuer" data-i18n="profile.credential.issuer">Amazon Web Services Training and Certification</span>
+                                <span class="profile-credential-cta">
+                                    <span data-i18n="profile.credential.cta">Verificar en Credly</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                </span>
+                            </span>
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section id="architecture" class="architecture">
+        <div class="container">
+            <span class="folio-index" aria-hidden="true">03</span>
+            <h2 class="section-title reveal" data-i18n="arch.title">Arquitectura de datos</h2>
+            <div class="arch-panel reveal"><div class="arch-brief">
+                <p class="arch-lead" data-i18n="arch.subtitle">Cómo se conectan las fuentes, los procesos de transformación y el servicio que entrega una predicción.</p>
+                <button data-open-modal="archModal" class="btn btn-primary">
+                    <i class="fa-solid fa-network-wired"></i>
+                    <span data-i18n="arch.btn">Ver Diagrama de Sistema</span>
+                </button></div><figure class="cover-figure">
             <div class="hero-visual" aria-hidden="true">
                 <div class="hero-parallax">
                     <div class="hero-depth">
@@ -230,355 +465,56 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Career story: scientific-method origin, the current Finvivir role as the
-         primary panel with its three practice domains, then the earlier roles on
-         one quiet connective rail. Every line is source-confirmed: no metrics,
-         no invented duties, no logos and no photographs. Motion is limited to
-         the shared scroll reveal plus static connectors, so the story is fully
-         readable under prefers-reduced-motion. The education and credential
-         column follows as the adjacent track (see .profile-layout in
-         style.css): on phones it stacks after the rail, so DOM order already
-         matches the visual order. -->
-    <section id="profile" class="profile">
-        <div class="container">
-            <h2 class="section-title reveal" data-i18n="profile.title">Trayectoria profesional</h2>
-
-            <p class="profile-lead reveal" data-i18n="profile.lead">Formación en nanotecnología y método científico, hoy aplicada a decisiones de negocio: convertir datos dispersos en decisiones verificables.</p>
-
-            <div class="profile-layout">
-                <div class="profile-main">
-                    <ol class="profile-timeline" role="list" data-i18n-aria="profile.timeline.label" aria-label="Experiencia profesional, del rol más reciente al más antiguo">
-
-                        <!-- Current role: subtly dominant panel -->
-                        <li class="profile-entry profile-entry--current reveal">
-                            <div class="profile-entry-head">
-                                <p class="profile-date">
-                                    <time datetime="2026-07" data-i18n="profile.date.jul2026">Jul 2026</time>
-                                    <span class="profile-date-sep" aria-hidden="true">–</span>
-                                    <span data-i18n="profile.date.present">Presente</span>
-                                </p>
-                                <span class="profile-current" data-i18n="profile.current">Rol actual</span>
-                            </div>
-                            <h3 class="profile-role" data-i18n="profile.role.finvivir">Científico de Datos</h3>
-                            <p class="profile-org" data-i18n="profile.org.finvivir">Finvivir</p>
-                            <ul class="profile-domains" role="list" data-i18n-aria="profile.domains.label" aria-label="Áreas de práctica del rol actual">
-                                <li data-i18n="profile.finvivir.d1">Clustering geográfico</li>
-                                <li data-i18n="profile.finvivir.d2">Modelos de scoring</li>
-                                <li data-i18n="profile.finvivir.d3">Evaluación de harness de agentes de IA</li>
-                            </ul>
-                        </li>
-
-                        <!-- Earlier roles: same rail, quieter weight -->
-                        <li class="profile-entry reveal">
-                            <div class="profile-entry-head">
-                                <p class="profile-date">
-                                    <time datetime="2024-12" data-i18n="profile.date.dec2024">Dic 2024</time>
-                                    <span class="profile-date-sep" aria-hidden="true">–</span>
-                                    <time datetime="2026-07" data-i18n="profile.date.jul2026">Jul 2026</time>
-                                </p>
-                            </div>
-                            <h3 class="profile-role" data-i18n="profile.role.topete">Científico de Datos Jr.</h3>
-                            <p class="profile-org" data-i18n="profile.org.topete">Grupo Topete</p>
-                            <p class="profile-desc" data-i18n="profile.desc.topete">Arquitectura de datos, segmentación con modelos de scoring e inferencia causal aplicada a decisiones operativas.</p>
-                        </li>
-
-                        <li class="profile-entry reveal">
-                            <div class="profile-entry-head">
-                                <p class="profile-date">
-                                    <time datetime="2024-11" data-i18n="profile.date.nov2024">Nov 2024</time>
-                                    <span class="profile-date-sep" aria-hidden="true">–</span>
-                                    <time datetime="2025-12" data-i18n="profile.date.dec2025">Dic 2025</time>
-                                </p>
-                            </div>
-                            <h3 class="profile-role" data-i18n="profile.role.outlier">AI Trainer</h3>
-                            <p class="profile-org" data-i18n="profile.org.outlier">Outlier</p>
-                        </li>
-
-                        <li class="profile-entry reveal">
-                            <div class="profile-entry-head">
-                                <p class="profile-date">
-                                    <time datetime="2023-08" data-i18n="profile.date.aug2023">Ago 2023</time>
-                                    <span class="profile-date-sep" aria-hidden="true">–</span>
-                                    <time datetime="2024-01" data-i18n="profile.date.jan2024">Ene 2024</time>
-                                </p>
-                            </div>
-                            <h3 class="profile-role" data-i18n="profile.role.cutonala">Asistente de Investigación</h3>
-                            <p class="profile-org" data-i18n="profile.org.cutonala">CUTonalá</p>
-                            <p class="profile-desc" data-i18n="profile.desc.cutonala">Protocolos de investigación y análisis estadístico de datos.</p>
-                        </li>
-
-                    </ol>
-                </div>
-
-                <!-- Education + verified credential column. On phones it
-                     follows the experience rail in DOM order; from 1024px it
-                     becomes the adjacent track of .profile-layout. The badge
-                     is the official 600x600 Credly artwork hosted locally, and
-                     the card links to its public verification page. Only the
-                     credential name and that link are asserted: no expiry or
-                     current-status claim is made. -->
-                <aside class="profile-aside" aria-labelledby="profile-aside-title">
-                    <h3 class="profile-aside-title" id="profile-aside-title" data-i18n="profile.aside.title">Formación y credenciales</h3>
-
-                    <ol class="profile-education" role="list" data-i18n-aria="profile.edu.label" aria-label="Formación académica, de la más reciente a la más antigua">
-
-                        <li class="profile-edu-entry profile-edu-entry--current reveal">
-                            <div class="profile-edu-head">
-                                <p class="profile-date">
-                                    <time datetime="2025-01" data-i18n="profile.date.jan2025">Ene 2025</time>
-                                    <span class="profile-date-sep" aria-hidden="true">–</span>
-                                    <time datetime="2027-01" data-i18n="profile.date.jan2027">Ene 2027</time>
-                                </p>
-                                <span class="profile-current" data-i18n="profile.edu.inprogress">En curso</span>
-                            </div>
-                            <h4 class="profile-edu-degree" data-i18n="profile.edu.master">Maestría en Ingeniería y Ciencia de Datos</h4>
-                            <p class="profile-edu-org" data-i18n="profile.edu.org.udeg">Universidad de Guadalajara</p>
-                        </li>
-
-                        <li class="profile-edu-entry reveal">
-                            <div class="profile-edu-head">
-                                <p class="profile-date">
-                                    <time datetime="2024-02" data-i18n="profile.date.feb2024">Feb 2024</time>
-                                    <span class="profile-date-sep" aria-hidden="true">–</span>
-                                    <time datetime="2024-09" data-i18n="profile.date.sep2024">Sep 2024</time>
-                                </p>
-                            </div>
-                            <h4 class="profile-edu-degree" data-i18n="profile.edu.bootcamp">Bootcamp Data Scientist</h4>
-                            <p class="profile-edu-org" data-i18n="profile.edu.org.tripleten">TripleTen</p>
-                        </li>
-
-                        <li class="profile-edu-entry reveal">
-                            <div class="profile-edu-head">
-                                <p class="profile-date">
-                                    <time datetime="2019-05" data-i18n="profile.date.may2019">May 2019</time>
-                                    <span class="profile-date-sep" aria-hidden="true">–</span>
-                                    <time datetime="2023-12" data-i18n="profile.date.dec2023">Dic 2023</time>
-                                </p>
-                            </div>
-                            <h4 class="profile-edu-degree" data-i18n="profile.edu.nano">Ingeniería en Nanotecnología</h4>
-                            <p class="profile-edu-org" data-i18n="profile.edu.org.udeg">Universidad de Guadalajara</p>
-                        </li>
-
-                    </ol>
-
-                    <div class="profile-credential reveal">
-                        <a class="profile-credential-link"
-                           href="https://www.credly.com/badges/f769a6ea-52d5-4275-9178-a3cfecdd7b80/linked_in_profile"
-                           target="_blank" rel="noopener noreferrer"
-                           data-i18n-aria="profile.credential.link.aria"
-                           aria-label="Verificar en Credly la credencial AWS Certified Cloud Practitioner de Sergio Anaya Sánchez (se abre en una pestaña nueva)">
-                            <img class="profile-credential-badge"
-                                 src="images/aws-cloud-practitioner.png"
-                                 alt="Insignia oficial de AWS Certified Cloud Practitioner emitida por Amazon Web Services Training and Certification a Sergio Anaya Sánchez"
-                                 data-i18n-alt="profile.credential.alt"
-                                 width="600" height="600" loading="lazy" decoding="async">
-                            <span class="profile-credential-copy">
-                                <span class="profile-credential-kind" data-i18n="profile.credential.kind">Certificación oficial</span>
-                                <span class="profile-credential-name" data-i18n="profile.credential.name">AWS Certified Cloud Practitioner</span>
-                                <span class="profile-credential-issuer" data-i18n="profile.credential.issuer">Amazon Web Services Training and Certification</span>
-                                <span class="profile-credential-cta">
-                                    <span data-i18n="profile.credential.cta">Verificar en Credly</span>
-                                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                                </span>
-                            </span>
-                        </a>
-                    </div>
-                </aside>
+                <figcaption class="diagram-caption">
+                    <span class="diagram-stages"><span data-i18n="diagram.data">Datos</span><span aria-hidden="true" class="stage-arrow">→</span><span data-i18n="diagram.model">Modelo</span><span aria-hidden="true" class="stage-arrow">→</span><span data-i18n="diagram.decision">Decisión</span></span>
+                    <button type="button" class="diagram-toggle" hidden data-i18n="diagram.pause">Pausar diagrama</button>
+                </figcaption>
+            </figure>
             </div>
         </div>
     </section>
 
-    <section id="architecture" class="architecture">
+    <section class="dashboards atlas-gallery-promo">
         <div class="container">
-            <h2 class="section-title reveal" data-i18n="arch.title">Diseño de Sistemas Complejos</h2>
-            <div class="arch-panel reveal">
-                <p class="arch-lead" data-i18n="arch.subtitle">
-                    Arquitecturas de datos y microservicios. Haz clic para ver el diagrama.
-                </p>
-                <button data-open-modal="archModal" class="btn btn-primary">
-                    <i class="fa-solid fa-network-wired"></i>
-                    <span data-i18n="arch.btn">Ver Diagrama de Sistema</span>
-                </button>
+            <div class="gallery-copy">
+                <span class="folio-index" aria-hidden="true">04</span>
+                <h2 class="section-title" data-i18n="dash.title">Galería de datos</h2>
+                <p class="section-subtitle" data-i18n="dash.subtitle">Ventas, pagos y beneficios por región, en una galería de Tableau.</p>
+                <a class="text-action" href="dashboards.html"><span data-i18n="atlas.explore">Abrir la galería</span> ↗</a>
             </div>
-        </div>
-    </section>
-
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title reveal" data-i18n="projects.title">Proyectos Destacados</h2>
-
-            <!-- Proyecto Destacado: Causal Fillups -->
-            <div class="featured-project reveal">
-                <div class="card-image">
-                    <img src="images/causal-fuel-flow.webp"
-                         alt="Depósito de combustible alimentando dos rutas que terminan en camiones cisterna junto a indicadores de nivel de combustible"
-                         data-i18n-alt="p4.alt"
-                         width="1280" height="720" decoding="async">
-                </div>
-                <div class="card-content">
-                    <span class="featured-badge"><i class="fa-solid fa-star"></i> <span data-i18n="p4.featured">Proyecto Destacado</span></span>
-                    <div class="card-header">
-                        <i class="fa-solid fa-flask" title="RCT / Causal Inference"></i>
-                        <i class="fa-brands fa-python" title="Python"></i>
-                        <i class="fa-brands fa-aws" title="AWS"></i>
-                    </div>
-                    <h3 data-i18n="p4.title">Causal Fillups</h3>
-                    <span class="tag" data-i18n="p4.tag">Inferencia Causal & ML</span>
-                    <p data-i18n="p4.desc">Enfoque de inferencia causal sobre el robo de diésel en operaciones de flota. Combina RCT, modelo Logit, ATE/CATE y Thompson Sampling para estimar el efecto de cada intervención y orientar la optimización. Flujo: experimentación → predicción → causalidad → optimización.</p>
-                    <a href="#" data-open-modal="causalModal" class="btn-card">
-                        <span data-i18n="p4.btn">Ver Arquitectura</span> <i class="fa-solid fa-sitemap"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Otros proyectos -->
-            <div class="projects-grid">
-
-                <!-- Proyecto 1: YSGA-PyRust -->
-                <div class="project-card reveal reveal-d1">
-                    <div class="card-image">
-                        <img src="images/ysga-route-optimization.webp"
-                             alt="Mapa de calles de una ciudad con dos rutas vehiculares optimizadas que se encuentran en un nodo central"
-                             data-i18n-alt="p1.alt"
-                             width="1280" height="720" loading="lazy" decoding="async">
-                    </div>
-                    <div class="card-content">
-                        <div class="card-header">
-                            <i class="fa-brands fa-rust" title="Rust"></i>
-                            <i class="fa-brands fa-python" title="Python"></i>
-                            <i class="fa-solid fa-microchip" title="CUDA/GPU"></i>
-                        </div>
-                        <h3 data-i18n="p1.title">YSGA-PyRust</h3>
-                        <span class="tag" data-i18n="p1.tag">R&D y Optimización</span>
-                        <p data-i18n="p1.desc">Proyecto de I+D en optimización de rutas: librería híbrida de metaheurísticas para VRP, con bindings de Rust y paralelismo CUDA para explorar mejoras de rendimiento.</p>
-                        <span class="tag project-availability" role="note" data-i18n-title="p1.availability.title" title="Código fuente privado; no hay demo pública en este sitio.">
-                            <i class="fa-solid fa-lock" aria-hidden="true"></i>
-                            <span data-i18n="p1.availability">Código privado</span>
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Proyecto 2: API Fleet 2.0 -->
-                <div class="project-card reveal reveal-d2">
-                    <div class="card-image">
-                        <img src="images/fleet-telemetry.webp"
-                             alt="Tres vehículos de flota conectados mediante un nodo de red a un panel de gráfico de barras"
-                             data-i18n-alt="p2.alt"
-                             width="1280" height="720" loading="lazy" decoding="async">
-                    </div>
-                    <div class="card-content">
-                        <div class="card-header">
-                            <i class="fa-brands fa-aws" title="AWS Lambda"></i>
-                            <i class="fa-solid fa-server" title="Terraform"></i>
-                            <i class="fa-solid fa-database" title="PostgreSQL"></i>
-                        </div>
-                        <h3 data-i18n="p2.title">API Fleet 2.0</h3>
-                        <span class="tag" data-i18n="p2.tag">Logística Analytics & AWS Serverless</span>
-                        <p data-i18n-html="p2.desc.html"><strong>Visión de Negocio:</strong> Transformación de telemetría vehicular en un producto de valor agregado con trazabilidad total, reduciendo la carga operativa del equipo de monitoreo.<br><br><strong>Implementación:</strong> Arquitectura orientada a eventos para procesar flujos de datos en tiempo real y proporcionar información crítica de las unidades.</p>
-                    </div>
-                </div>
-
-                <!-- Proyecto 3: Auditoría Inteligente -->
-                <div class="project-card reveal reveal-d3">
-                    <div class="card-image">
-                        <img src="images/audit-document-flow.webp"
-                             alt="Documentos escaneados que avanzan entre filas de datos extraídos hacia una marca de verificación"
-                             data-i18n-alt="p3.alt"
-                             width="1280" height="720" loading="lazy" decoding="async">
-                    </div>
-                    <div class="card-content">
-                        <div class="card-header">
-                            <i class="fa-solid fa-file-contract" title="NLP"></i>
-                            <i class="fa-brands fa-google" title="Google APIs"></i>
-                            <i class="fa-solid fa-robot" title="AWS Textract"></i>
-                        </div>
-                        <h3 data-i18n="p3.title">Auditoría Inteligente</h3>
-                        <span class="tag" data-i18n="p3.tag">Automation</span>
-                        <p data-i18n="p3.desc">Enfoque de automatización documental para auditoría comercial y compliance normativo: extracción OCR/NLP de documentos.</p>
-                        <a href="#" data-open-modal="auditModal" class="btn-card">
-                            <span data-i18n="p3.btn">Ver Arquitectura</span> <i class="fa-solid fa-sitemap"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Proyecto 4: Brain DS — public MIT repository, described from
-                     its source only. The image is the project's own branding
-                     illustration (not a product screenshot), kept complete
-                     inside the frame by the scoped .card-image--brand rule. -->
-                <div class="project-card reveal reveal-d1">
-                    <div class="card-image card-image--brand">
-                        <img src="images/brain_ds_logo.png"
-                             alt="Ilustración de marca de Brain DS con un hipopótamo junto al texto del mapeador empresarial sobre fondo blanco"
-                             data-i18n-alt="p5.alt"
-                             width="1672" height="941" loading="lazy" decoding="async">
-                    </div>
-                    <div class="card-content">
-                        <div class="card-header">
-                            <i class="fa-brands fa-python" title="Python"></i>
-                            <i class="fa-solid fa-database" title="SQLite"></i>
-                            <i class="fa-solid fa-plug" title="MCP"></i>
-                        </div>
-                        <h3 data-i18n="p5.title">Brain DS</h3>
-                        <span class="tag" data-i18n="p5.tag">Datos y mapeo de conocimiento</span>
-                        <p data-i18n="p5.desc">Espacio de trabajo local-first que organiza conocimiento y fuentes de datos en un grafo SQLite, con conectores de solo lectura y flujos asistidos por agentes para recopilar contexto, mapear relaciones y generar requisitos de negocio.</p>
-                        <a href="https://github.com/Sechi42/brain_ds" target="_blank" rel="noopener noreferrer" class="btn-card">
-                            <span data-i18n="p5.btn">Ver código</span> <i class="fa-brands fa-github"></i>
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section class="dashboards">
-        <div class="container">
-            <h2 class="section-title reveal" data-i18n="dash.title">Dashboards & Analytics</h2>
-            <p class="section-subtitle reveal" data-i18n="dash.subtitle">Visualización de KPIs operativos en tiempo real. Stack: SQL, Polars, Looker/Streamlit.</p>
-
-            <div class="laptop-mockup reveal">
-                <div class="screen">
-                    <a href="dashboards.html">
-                        <img src="images/dashboard-analytics.webp"
-                             alt="Tres paneles analíticos: un gráfico de líneas, una región resaltada en el mapa y un diagrama de dispersión"
-                             data-i18n-alt="dash.alt"
-                             width="1280" height="800" loading="lazy" decoding="async"
-                             onerror="this.src='https://placehold.co/800x500/1e293b/FFF?text=Dashboard+Preview'">
-                        <span class="screen-overlay" data-i18n="dash.overlay" aria-hidden="true">Explorar Dashboards →</span>
-                    </a>
-                </div>
-                <div class="keyboard"></div>
-            </div>
+            <a href="dashboards.html" class="gallery-plate">
+                <img src="images/dashboard-analytics.webp" alt="Tres paneles analíticos: un gráfico de líneas, una región resaltada en el mapa y un diagrama de dispersión" data-i18n-alt="dash.alt" width="1280" height="800" loading="lazy" decoding="async">
+            </a>
         </div>
     </section>
 
     <section id="contact" class="connect">
         <div class="container">
-            <h2 class="section-title reveal" data-i18n="contact.title">Conectemos</h2>
-            <p class="section-subtitle reveal" data-i18n="contact.subtitle">¿Interesado en colaborar o discutir sobre datos y arquitectura? Encuéntrame en mis redes.</p>
+            <span class="folio-index" aria-hidden="true">05</span>
+            <h2 class="section-title reveal" data-i18n="contact.title">¿Qué necesitas decidir?</h2>
+            <p class="section-subtitle reveal" data-i18n="contact.subtitle">Cuéntame qué opciones estás considerando y qué te gustaría saber antes de elegir.</p>
+            <a class="quiet-link contact-cv" download href="utils/Data_Scientist_Sergio_Anaya.pdf"><span data-i18n="atlas.cv">Descargar CV</span> ↓</a>
             <div class="social-grid">
+                <a href="mailto:sergio.anayads@gmail.com" data-compose class="social-card gmail reveal">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span data-i18n="contact.mail">Escríbeme por correo</span>
+                    <p>sergio.anayads@gmail.com</p>
+                </a>
                 <a href="https://www.linkedin.com/in/sergio-anaya-sanchez/" target="_blank" class="social-card linkedin reveal reveal-d1">
                     <i class="fa-brands fa-linkedin"></i>
                     <span>LinkedIn</span>
-                    <p data-i18n="contact.li">Conecta profesionalmente</p>
+                    <p data-i18n="contact.li">Experiencia y trayectoria</p>
                 </a>
                 <a href="https://github.com/Sechi42" target="_blank" class="social-card github reveal reveal-d2">
                     <i class="fa-brands fa-github"></i>
                     <span>GitHub</span>
-                    <p data-i18n="contact.gh">Explora mi código</p>
-                </a>
-                <a href="mailto:sergio.anayads@gmail.com" class="social-card gmail reveal reveal-d3">
-                    <i class="fa-solid fa-envelope"></i>
-                    <span>Gmail</span>
-                    <p data-i18n="contact.mail">Contáctame directamente</p>
+                    <p data-i18n="contact.gh">Proyectos y código público</p>
                 </a>
             </div>
         </div>
     </section>
 
+    </main>
     <footer>
         <div class="container">
             <img src="images/logo.png" alt="SAS Logo" class="footer-logo">
@@ -642,6 +578,6 @@
     <!-- Toast notification -->
     <div id="toast" class="toast" data-i18n="toast.email">Email copiado al portapapeles</div>
 
-    <script type="module" src="app.js?v=20260414"></script>
+    <script type="module" src="app.js?v=atlas-1"></script>
 </body>
 </html>

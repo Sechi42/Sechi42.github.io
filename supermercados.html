@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="lab.pageTitle">Simulador de supermercados | Sergio Anaya Sánchez</title>
+    <meta name="description" content="Simulación de los efectos de abrir un supermercado sobre la competencia y la cobertura, con un modelo de Huff y una restricción de distancia.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="portfolio.css?v=atlas-1">
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Anti-flash: apply saved theme before first paint -->
+    <script>(function(){const t=localStorage.getItem('theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');})()</script>
+</head>
+<body class="portfolio lab-page">
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="" class="nav-logo"><span class="wordmark">Sergio Anaya</span>
+            </a>
+
+            <button id="hamburger" type="button" class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="primaryNav">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+
+            <div class="nav-links-text" id="primaryNav">
+                <a href="index.html#projects" data-i18n="nav.projects">Proyectos</a>
+                <a href="index.html#profile" data-i18n="nav.profile">Trayectoria</a>
+                <a href="index.html#architecture" data-i18n="nav.architecture">Arquitectura</a>
+                <a href="index.html#contact" data-i18n="nav.contact">Contacto</a>
+            </div>
+
+            <div class="nav-links-actions">
+                <span class="nav-divider"></span>
+                <a href="https://www.linkedin.com/in/sergio-anaya-sanchez/" target="_blank" class="nav-social" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://github.com/Sechi42" target="_blank" class="nav-social" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="mailto:sergio.anayads@gmail.com" class="nav-social" title="Email"><i class="fa-solid fa-envelope"></i></a>
+                <button class="theme-toggle nav-toggle-btn" aria-label="Toggle theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="lang-toggle nav-toggle-btn" aria-label="Toggle language">EN</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container lab-main">
+        <a class="lab-back" href="index.html#projects">← <span data-i18n="lab.back">Volver a proyectos</span></a>
+        <div class="mast-kicker"><span><span data-i18n="lab.id">Caso 01 / Laboratorio espacial</span></span><span><span data-i18n="lab.tag">Modelo de Huff</span></span></div>
+        <h1 class="lab-title"><span data-i18n="lab.title">¿Dónde abrir el próximo supermercado?</span></h1>
+        <p class="lab-deck"><span data-i18n="lab.desc">Construí un simulador de Huff con una restricción de distancia. Comparo la misma ciudad ficticia con y sin apertura para separar dos efectos: la demanda que cambia de tienda y los hogares que ganan acceso.</span></p>
+        <noscript><span data-i18n="lab.nojs">Activa JavaScript para calcular el escenario.</span></noscript>
+        <div class="lab-board">
+            <section class="map-panel">
+                <div class="map-panel-heading">
+                    <h2><span data-i18n="lab.map">Mapa del escenario</span></h2>
+                    <span class="map-readout"><span data-i18n="lab.legendCandidate">Nueva tienda</span><output id="map-share">—</output></span>
+                </div>
+                <p><span data-i18n="lab.instr">Toca el mapa o arrastra el marcador C. También puedes elegir una ubicación o usar los controles de posición.</span></p>
+                <svg id="retail-map" role="img" data-i18n-aria="lab.mapAria" aria-label="Mapa ficticio con ocho barrios, dos tiendas existentes A y B y una candidata C. Los controles debajo permiten mover la candidata sin usar el mapa." viewBox="0 0 100 70">
+                    <defs><pattern id="blocks" width="10" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-12 50 35)"><rect x=".6" y=".6" width="8.3" height="6.4" rx=".6"></rect></pattern></defs>
+                    <rect width="100" height="70" class="map-ground"></rect>
+                    <rect width="100" height="70" fill="url(#blocks)"></rect>
+                    <path d="M-8 54Q17 24 45 34T106 16" class="map-avenue"></path>
+                    <g id="travel-radii" aria-hidden="true" style="display:none"><circle></circle><circle></circle><circle></circle></g>
+                    <g id="district-dots"></g>
+                    <g data-fixed-store="west"><rect x="-2.9" y="-2.9" width="5.8" height="5.8" rx=".8"></rect><text y="1.1">A</text></g>
+                    <g data-fixed-store="east"><rect x="-2.9" y="-2.9" width="5.8" height="5.8" rx=".8"></rect><text y="1.1">B</text></g>
+                    <g id="candidate-marker" transform="translate(53 32)"><circle r="5.1" class="marker-orbit"></circle><circle r="3.6" class="marker-core"></circle><text y="1.15">C</text></g>
+                </svg>
+                <div class="map-key"><span><i></i><span data-i18n="lab.legendHomes">Hogares por barrio</span></span><span><i></i><span data-i18n="lab.legendStore">Tiendas actuales</span></span><span><i></i><span data-i18n="lab.legendCandidate">Nueva tienda</span></span></div>
+                <fieldset disabled="" id="lab-controls">
+                    <legend><span data-i18n="lab.inputs">Ubicación y atractivo</span></legend>
+                    <div class="preset-row" role="group" data-i18n-aria="lab.position" aria-label="Ubicaciones de prueba">
+                        <button type="button" data-site="west"><span data-i18n="lab.west">Oeste</span></button>
+                        <button type="button" data-site="center"><span data-i18n="lab.center">Centro</span></button>
+                        <button type="button" data-site="east"><span data-i18n="lab.east">Este</span></button>
+                    </div>
+                    <div class="sliders">
+                        <div>
+                            <label class="range-label" for="candidate-x"><span data-i18n="lab.x">Posición horizontal</span><output id="candidate-x-value" for="candidate-x">53</output></label>
+                            <input type="range" id="candidate-x" min="5" max="95" value="53" step="1">
+                        </div>
+                        <div>
+                            <label class="range-label" for="candidate-y"><span data-i18n="lab.y">Posición vertical</span><output id="candidate-y-value" for="candidate-y">32</output></label>
+                            <input type="range" id="candidate-y" min="5" max="65" value="32" step="1">
+                        </div>
+                    </div>
+                    <label class="range-label" for="candidate-size"><span data-i18n="lab.size">Atractivo relativo</span><output id="candidate-size-value" for="candidate-size">1</output></label>
+                    <input type="range" id="candidate-size" min="0.5" max="2" value="1" step="0.1">
+                    <label class="travel-limit" for="travel-limit">
+                        <input id="travel-limit" type="checkbox" value="25">
+                        <span data-i18n="lab.reach">Limitar los recorridos a 25 unidades del mapa</span>
+                    </label>
+                </fieldset>
+            </section>
+            <section class="outcome-panel">
+                <div class="case-kicker"><i></i><span data-i18n="lab.estimate">Estimación del modelo</span></div>
+                <div class="outcome-number" id="candidate-share">—</div>
+                <p><span data-i18n="lab.newshare">de la demanda para la nueva tienda</span></p>
+                <p class="gain-readout"><span data-i18n="lab.gained">Hogares que ganan acceso</span><strong id="access-gain">—</strong></p>
+                <table class="share-table">
+                    <thead>
+                        <tr>
+                            <th scope="col"><span data-i18n="lab.store">Sucursal</span></th>
+                            <th scope="col"><span data-i18n="lab.before">Sin apertura</span></th>
+                            <th scope="col"><span data-i18n="lab.after">Con apertura</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-store-row="">
+                            <th scope="row"><b>A</b> <span data-i18n="lab.a">Tienda oeste</span></th>
+                            <td class="before-share">—</td>
+                            <td><strong class="after-share">—</strong><small class="share-change"></small><span class="share-track"><i class="share-bar"></i></span></td>
+                        </tr>
+                        <tr data-store-row="">
+                            <th scope="row"><b>B</b> <span data-i18n="lab.b">Tienda este</span></th>
+                            <td class="before-share">—</td>
+                            <td><strong class="after-share">—</strong><small class="share-change"></small><span class="share-track"><i class="share-bar"></i></span></td>
+                        </tr>
+                        <tr data-store-row="">
+                            <th scope="row"><b>C</b> <span data-i18n="lab.c">Nueva tienda</span></th>
+                            <td class="before-share">—</td>
+                            <td><strong class="after-share">—</strong><small class="share-change"></small><span class="share-track"><i class="share-bar"></i></span></td>
+                        </tr>
+                        <tr data-store-row="" id="unserved-row">
+                            <th scope="row"><span data-i18n="lab.outside">Sin tienda al alcance</span></th>
+                            <td class="before-share">—</td>
+                            <td><strong class="after-share">—</strong><small class="share-change"></small><span class="share-track"><i class="share-bar"></i></span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="delta-caption"><span data-i18n="lab.delta">Cambio en puntos porcentuales frente al escenario sin apertura.</span></p>
+                <button id="reset-case" class="btn btn-secondary" type="button"><span data-i18n="lab.reset">Restablecer</span></button>
+            </section>
+        </div>
+        <details class="lab-notes" open="">
+            <summary><span data-i18n="lab.notes">Cómo leer este escenario</span></summary>
+            <p>
+                <span data-i18n="lab.explain">En cada escenario, los mismos 1.000 hogares de ocho barrios eligen entre las tiendas a su alcance. El peso de cada tienda es su atractivo dividido entre la distancia al cuadrado (mínimo: 2 unidades de distancia). Si ninguna tienda queda al alcance, el barrio cuenta como «sin tienda al alcance».</span>
+            </p>
+            <p>
+                <span data-i18n="lab.limits">El efecto causal simulado es la diferencia entre abrir C y no abrirla, manteniendo fijos los hogares, las tiendas A y B y la regla de distancia. Menos hogares sin tienda significa mayor cobertura; una caída en A o B indica demanda que pasa a C. Son resultados del modelo, no efectos medidos en aperturas reales.</span>
+            </p>
+            <a class="text-action" href="https://doc.esri.com/en/arcgis-pro/latest/tool-reference/business-analyst/understanding-huff-model.html" target="_blank" rel="noopener noreferrer"><span data-i18n="lab.ref">Referencia del modelo: Esri ↗</span></a>
+        </details>
+    </main>
+    <footer>
+        <div class="container">
+            <img src="images/logo.png" alt="SAS Logo" class="footer-logo">
+            <p data-i18n="footer.copy">© 2026 Sergio Anaya Sánchez. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    <div id="toast" class="toast" data-i18n="toast.email">Email copiado al portapapeles</div>
+    <script type="module" src="app.js?v=atlas-1"></script>
+    <script type="module" src="retail-lab.js"></script>
+</body></html>
