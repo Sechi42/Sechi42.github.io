@@ -9,159 +9,245 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="portfolio.css?v=atlas-1">
+    <link rel="stylesheet" href="neural-graph.css">
     <link rel="icon" href="images/logo.png" type="image/png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Anti-flash: apply saved theme before first paint -->
     <script>(function(){const t=localStorage.getItem('theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');})()</script>
 </head>
 <body class="portfolio">
-
-    <nav class="navbar">
+    <canvas id="neural-field" aria-hidden="true"></canvas>
+    <nav class="navbar" aria-label="Principal" data-label-en="Main">
         <div class="container">
-            <a href="#" class="logo">
-                <img src="images/logo.png" alt="" class="nav-logo"><span class="wordmark">Sergio Anaya</span>
+            <a href="#inicio" class="logo" aria-label="Sechi42, inicio" data-label-en="Sechi42, home">
+                <img src="images/logo.png" alt="" class="nav-logo">
+                <span>Sechi<span>42</span></span>
             </a>
-
             <button id="hamburger" type="button" class="hamburger" aria-label="Abrir menú" aria-expanded="false" aria-controls="primaryNav">
-                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 5h18M3 12h18M3 19h18"/>
+                    <path d="m5 5 14 14M19 5 5 19"/>
+                </svg>
             </button>
-
             <div class="nav-links-text" id="primaryNav">
+                <a href="#inicio" aria-current="location" data-en="Home">Inicio</a>
                 <a href="#projects" data-i18n="nav.projects">Proyectos</a>
-                <a href="#profile" data-i18n="nav.profile">Trayectoria</a>
-                <a href="#architecture" data-i18n="nav.architecture">Arquitectura</a>
+                <a href="#profile" data-en="About me">Sobre mí</a>
+                <button type="button" id="open-lab" aria-haspopup="dialog" data-en="Lab">Laboratorio</button>
+                <a href="#architecture" class="mobile-section" data-i18n="nav.architecture">Arquitectura</a>
                 <a href="#contact" data-i18n="nav.contact">Contacto</a>
             </div>
-
             <div class="nav-links-actions">
-                <span class="nav-divider"></span>
-                <a href="https://www.linkedin.com/in/sergio-anaya-sanchez/" target="_blank" class="nav-social" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://github.com/Sechi42" target="_blank" class="nav-social" title="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="mailto:sergio.anayads@gmail.com" class="nav-social" title="Email"><i class="fa-solid fa-envelope"></i></a>
-                <button class="theme-toggle nav-toggle-btn" aria-label="Toggle theme">
-                    <i class="fa-solid fa-moon"></i>
+                <button type="button" id="open-search" aria-label="Buscar en el portafolio" data-label-en="Search the portfolio"
+                        aria-keyshortcuts="Control+k Meta+k" aria-haspopup="dialog">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                    <span data-en="Search">Buscar</span><kbd>Ctrl K</kbd>
                 </button>
-                <button class="lang-toggle nav-toggle-btn" aria-label="Toggle language">EN</button>
+                <button type="button" id="theme-motion" class="nav-toggle-btn" aria-label="Pausar animación" title="Pausar animación">
+                    <span data-pause-icon aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5v14m8-14v14"/></svg></span>
+                    <span data-play-icon aria-hidden="true" hidden><svg class="icon" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg></span>
+                </button>
+                <button type="button" class="theme-toggle nav-toggle-btn" aria-label="Cambiar tema" data-label-en="Switch theme">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M10 3a9 9 0 1 0 11 11A9 9 0 0 1 10 3Z"/>
+                        <g><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></g>
+                    </svg>
+                </button>
+                <button type="button" class="lang-toggle nav-toggle-btn" aria-label="Cambiar a inglés" data-label-en="Switch to Spanish">EN</button>
             </div>
         </div>
     </nav>
 
     <main>
-    <section class="hero atlas-mast">
-        <div class="container">
-            <div class="mast-kicker">
-                <span><span class="mast-label" data-i18n="atlas.portfolio">Portafolio</span> <b aria-hidden="true">/</b> <span data-i18n="hero.subtitle">Científico de datos</span></span>
+    <!-- A detail from the three-node cloud connects each chapter. -->
+    <svg width="0" height="0" aria-hidden="true" class="graph-defs">
+        <defs>
+            <linearGradient id="signal-line">
+                <stop stop-color="var(--accent-color)"/>
+                <stop offset="1" stop-color="var(--accent-2)"/>
+            </linearGradient>
+            <symbol id="branch" viewBox="0 0 64 26">
+                <path d="M0 13H23L40 4V22L23 13M40 4L52 13H64M40 22L52 13" stroke="url(#signal-line)" fill="none"/>
+                <circle cx="23" cy="13" r="4" fill="var(--accent-color)"/>
+                <circle cx="40" cy="4" r="3" fill="var(--accent-2)"/>
+                <circle cx="40" cy="22" r="3" fill="var(--accent-2)"/>
+            </symbol>
+            <symbol id="edge" viewBox="0 0 240 24">
+                <path d="M0 1H86L111 16H169L194 1H240M86 1H139L169 16M111 16L139 1" fill="none" stroke="currentColor" opacity=".55"/>
+                <g fill="currentColor"><circle cx="86" cy="1" r="2"/><circle cx="111" cy="16" r="3"/><circle cx="169" cy="16" r="2"/></g>
+            </symbol>
+        </defs>
+    </svg>
+    <section id="inicio" class="hero hero--split" aria-labelledby="name">
+        <div class="container workspace">
+            <svg class="rim-trace" aria-hidden="true"><use href="#edge"/></svg>
+            <svg class="rim-trace rim-trace--end" aria-hidden="true"><use href="#edge"/></svg>
+            <div class="hero-copy">
                 <div class="opportunity-badge">
                     <span class="pulse-dot"></span>
                     <span data-i18n="hero.badge">Abierto a oportunidades</span>
                 </div>
-            </div>
-            <h1 class="atlas-name">Sergio Anaya <span>Sánchez</span></h1>
-            <div class="mast-foot">
-                <p class="hero-text" data-i18n="hero.text">Cuando no se puede probar todo, ayudo a los equipos a decidir por dónde empezar. Construyo modelos para comparar alternativas y diseño experimentos para distinguir una mejora real de una buena racha.</p>
+                <h1 id="name">Sergio Anaya <span lang="en">Data Scientist</span></h1>
+                <p class="hero-text" data-en="I apply machine learning and causal inference to study diesel theft, optimize routes and automate audits.">Aplico machine learning e inferencia causal para estudiar el robo de diésel, optimizar rutas y automatizar auditorías.</p>
                 <div class="cta-buttons">
-                    <a href="#projects" class="btn btn-primary" data-i18n="hero.cta.projects">Ver proyectos</a>
-                    <a href="#contact" class="btn btn-secondary" data-i18n="hero.cta.talk">Hablemos de tu proyecto</a>
+                    <a href="#projects" class="btn btn-primary">
+                        <span data-i18n="hero.cta.projects">Ver proyectos</span>
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                    </a>
+                    <a href="#profile" class="btn btn-secondary">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>
+                        <span data-en="About me">Sobre mí</span>
+                    </a>
+                </div>
+            </div>
+            <div class="neural-art">
+                <div class="neural-mark" role="img" aria-label="Sechi42: una nube con un grafo de tres nodos" data-label-en="Sechi42: a cloud with a three-node graph">
+                    <img id="neural-logo" src="images/logo.png" alt="">
+                    <canvas id="neural-matrix" aria-hidden="true"></canvas>
+                </div>
+                <div class="scene-dock" role="group" aria-label="Visualización de fondo" data-label-en="Background visualization">
+                    <button type="button" data-scene="neural" aria-pressed="true">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 7v10m14 0V7M7 6l10 12M7 18 17 6"/>
+                            <circle cx="5" cy="5" r="2"/><circle cx="5" cy="19" r="2"/>
+                            <circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/>
+                        </svg>
+                        <span data-en="Neural network">Red neuronal</span>
+                    </button>
+                    <button type="button" data-scene="agents" aria-pressed="false">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="4" y="7" width="16" height="13" rx="3"/><path d="M12 7V3H9M1 12v3m22-3v3M9 12v3m6-3v3"/>
+                        </svg>
+                        <span data-en="Agents">Agentes</span>
+                    </button>
+                    <button type="button" data-scene="graph" aria-pressed="false">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/>
+                            <path d="m8 10 7-4m-7 8 7 4m3-10v8"/>
+                        </svg>
+                        GraphRAG
+                    </button>
+                    <button type="button" id="neural-pause" aria-label="Pausar animación" title="Pausar animación">
+                        <span data-pause-icon aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5v14m8-14v14"/></svg></span>
+                        <span data-play-icon aria-hidden="true" hidden><svg class="icon" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg></span>
+                    </button>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="projects" class="projects atlas-projects">
+    <section id="projects" class="projects" aria-labelledby="project-heading">
         <div class="container">
-            <div class="index-rule">
-                <h2 data-i18n="projects.title">Proyectos seleccionados</h2>
-                <span><span data-i18n="lab.homeCount">6 proyectos</span></span>
+            <div class="section-heading project-heading">
+                <span class="node-index" aria-hidden="true" data-index="01"><svg><use href="#branch"/></svg></span>
+                <h2 id="project-heading">
+                    <span class="featured-label" data-en="Featured projects">Proyectos destacados</span>
+                    <span class="all-label" data-i18n="nav.projects">Proyectos</span>
+                </h2>
+                <button type="button" id="more-projects" aria-expanded="false" aria-controls="project-grid" hidden>
+                    <span></span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                </button>
             </div>
-            <a class="case-cover" href="supermercados.html">
-                <div class="plate-frame">
-                    <img class="retail-plate" src="images/retail-atlas-1440.webp" srcset="images/retail-atlas-768.webp 768w, images/retail-atlas-1440.webp 1440w" sizes="(max-width: 720px) 100vw, (max-width: 1330px) 92vw, 1190px" alt="" width="1440" height="960" fetchpriority="high" decoding="async">
-                </div>
-                <div class="case-cover-copy">
-                    <div class="case-kicker"><i></i><span data-i18n="atlas.cover">Caso interactivo · 01</span></div>
-                    <h3><span data-i18n="lab.title">¿Dónde abrir el próximo supermercado?</span></h3>
-                    <p><span data-i18n="lab.feature">Adapté el modelo de Huff para simular los efectos causales de una apertura con un límite de distancia: cuánta demanda cambia de tienda y cuántos hogares ganan acceso.</span></p>
-                    <span class="poster-link"><span data-i18n="lab.open">Probar el simulador</span> <b aria-hidden="true">↗</b></span>
-                </div>
-            </a>
-            <div class="case-index">
-                <article class="case-row reveal">
-                    <span class="case-id" aria-hidden="true">02</span>
-                    <div class="case-thumb"><img src="images/causal-fuel-flow.webp" alt="Depósito de combustible alimentando dos rutas que terminan en camiones cisterna junto a indicadores de nivel de combustible" data-i18n-alt="p4.alt" width="1280" height="720" loading="lazy" decoding="async"></div>
-                    <div class="case-story">
-                        <span class="tag" data-i18n="p4.tag">Inferencia Causal &amp; ML</span>
-                        <h3 data-i18n="p4.title">Causal Fillups</h3>
-                        <p data-i18n="p4.desc">Estudio qué intervenciones ayudan a reducir el robo de diésel en flotas. Combino experimentos aleatorizados, modelos logit y Thompson sampling para estimar sus efectos y elegir qué intervención probar después.</p>
+            <div class="projects-grid" id="project-grid">
+                <article class="project-card">
+                    <div class="card-image">
+                        <img src="images/retail-atlas-1440.webp" srcset="images/retail-atlas-768.webp 768w, images/retail-atlas-1440.webp 1440w"
+                             sizes="(max-width: 640px) 90vw, (max-width: 900px) 42vw, 390px"
+                             alt="Supermercado y viviendas conectados por rutas en el mapa de un barrio"
+                             data-alt-en="Supermarket and homes connected by routes on a neighborhood map" width="1440" height="960" decoding="async">
                     </div>
-                    <div class="case-action"><a href="#" data-open-modal="causalModal" class="btn-card">
-                        <span data-i18n="p4.btn">Ver Arquitectura</span> <i class="fa-solid fa-sitemap"></i>
-                    </a></div>
+                    <div class="card-content">
+                        <span class="tag" data-i18n="lab.tag">Modelo de Huff</span>
+                        <h3><span data-i18n="lab.title">¿Dónde abrir el próximo supermercado?</span></h3>
+                        <p class="summary" data-en="I simulate how opening a store changes access to groceries." hidden>Simulo cómo cambia el acceso a las tiendas al abrir una sucursal.</p>
+                        <p class="detail" data-i18n="lab.feature">Adapté el modelo de Huff para simular los efectos causales de una apertura con un límite de distancia: cuánta demanda cambia de tienda y cuántos hogares ganan acceso.</p>
+                        <a class="btn-card" href="supermercados.html"><span data-i18n="lab.open">Probar el simulador</span> <span aria-hidden="true">↗</span></a>
+                    </div>
                 </article>
-                <article class="case-row reveal">
-                    <span class="case-id" aria-hidden="true">03</span>
-                    <div class="case-thumb"><img src="images/ysga-route-optimization.webp" alt="Mapa de calles de una ciudad con dos rutas vehiculares optimizadas que se encuentran en un nodo central" data-i18n-alt="p1.alt" width="1280" height="720" loading="lazy" decoding="async"></div>
-                    <div class="case-story">
-                        <span class="tag" data-i18n="p1.tag">R&amp;D y Optimización</span>
-                        <h3 data-i18n="p1.title">YSGA-PyRust</h3>
-                        <p data-i18n="p1.desc">Librería de optimización de rutas que conecta Python con Rust. Uso metaheurísticas y paralelismo en CUDA para explorar distintas soluciones al problema de enrutamiento de vehículos.</p>
+                <article class="project-card">
+                    <div class="card-image">
+                        <img src="images/causal-fuel-flow.webp" alt="Depósito de combustible alimentando dos rutas que terminan en camiones cisterna junto a indicadores de nivel de combustible"
+                             data-i18n-alt="p4.alt" width="1280" height="720" loading="lazy" decoding="async">
                     </div>
-                    <div class="case-action">
-                        <span class="tag project-availability" role="note" data-i18n-title="p1.availability.title" title="Código fuente privado; no hay demo pública en este sitio.">
-                            <i class="fa-solid fa-lock" aria-hidden="true"></i>
-                            <span data-i18n="p1.availability">Código privado</span>
+                    <div class="card-content">
+                        <span class="tag" data-i18n="p4.tag">Inferencia Causal &amp; ML</span>
+                        <h3><span data-i18n="p4.title">Causal Fillups</span></h3>
+                        <p class="summary" data-en="I compare interventions to reduce diesel theft in fleets." hidden>Comparo intervenciones para reducir el robo de diésel en flotas.</p>
+                        <p class="detail" data-i18n="p4.desc">Estudio qué intervenciones ayudan a reducir el robo de diésel en flotas. Combino experimentos aleatorizados, modelos logit y Thompson sampling para estimar sus efectos y elegir qué intervención probar después.</p>
+                        <button type="button" class="btn-card" data-open-modal="causalModal" aria-haspopup="dialog" data-i18n="p4.btn">Ver Arquitectura</button>
+                    </div>
+                </article>
+                <article class="project-card">
+                    <div class="card-image">
+                        <img src="images/ysga-route-optimization.webp" alt="Mapa de calles de una ciudad con dos rutas vehiculares optimizadas que se encuentran en un nodo central"
+                             data-i18n-alt="p1.alt" width="1280" height="720" loading="lazy" decoding="async">
+                    </div>
+                    <div class="card-content">
+                        <span class="tag" data-i18n="p1.tag">R&amp;D y Optimización</span>
+                        <h3><span data-i18n="p1.title">YSGA-PyRust</span></h3>
+                        <p class="summary" data-en="I optimize transport routes with Python, Rust and CUDA." hidden>Optimizo rutas de transporte con Python, Rust y CUDA.</p>
+                        <p class="detail" data-i18n="p1.desc">Librería de optimización de rutas que conecta Python con Rust. Uso metaheurísticas y paralelismo en CUDA para explorar distintas soluciones al problema de enrutamiento de vehículos.</p>
+                        <span class="project-availability" role="note" data-i18n-title="p1.availability.title" title="Código fuente privado; no hay demo pública en este sitio.">
+                            <i class="fa-solid fa-lock" aria-hidden="true"></i> <span data-i18n="p1.availability">Código privado</span>
                         </span>
                     </div>
                 </article>
-                <article class="case-row reveal">
-                    <span class="case-id" aria-hidden="true">04</span>
-                    <div class="case-thumb"><img src="images/fleet-telemetry.webp" alt="Tres vehículos de flota conectados mediante un nodo de red a un panel de gráfico de barras" data-i18n-alt="p2.alt" width="1280" height="720" loading="lazy" decoding="async"></div>
-                    <div class="case-story">
+                <article class="project-card">
+                    <div class="card-image">
+                        <img src="images/fleet-telemetry.webp" alt="Tres vehículos de flota conectados mediante un nodo de red a un panel de gráfico de barras"
+                             data-i18n-alt="p2.alt" width="1280" height="720" loading="lazy" decoding="async">
+                    </div>
+                    <div class="card-content">
                         <span class="tag" data-i18n="p2.tag">Logística Analytics &amp; AWS Serverless</span>
-                        <h3 data-i18n="p2.title">API Fleet 2.0</h3>
-                        <p data-i18n="p2.desc">Una arquitectura orientada a eventos procesa la telemetría de cada vehículo para que el equipo de monitoreo pueda consultar su historial.</p>
+                        <h3><span data-i18n="p2.title">API Fleet 2.0</span></h3>
+                        <p class="summary" data-en="I process vehicle telemetry with a cloud architecture." hidden>Proceso la telemetría de vehículos con una arquitectura en la nube.</p>
+                        <p class="detail" data-i18n="p2.desc">Una arquitectura orientada a eventos procesa la telemetría de cada vehículo para que el equipo de monitoreo pueda consultar su historial.</p>
                     </div>
-                    <div class="case-action"></div>
                 </article>
-                <article class="case-row reveal">
-                    <span class="case-id" aria-hidden="true">05</span>
-                    <div class="case-thumb"><img src="images/audit-document-flow.webp" alt="Documentos escaneados que avanzan entre filas de datos extraídos hacia una marca de verificación" data-i18n-alt="p3.alt" width="1280" height="720" loading="lazy" decoding="async"></div>
-                    <div class="case-story">
+                <article class="project-card">
+                    <div class="card-image">
+                        <img src="images/audit-document-flow.webp" alt="Documentos escaneados que avanzan entre filas de datos extraídos hacia una marca de verificación"
+                             data-i18n-alt="p3.alt" width="1280" height="720" loading="lazy" decoding="async">
+                    </div>
+                    <div class="card-content">
                         <span class="tag" data-i18n="p3.tag">Automation</span>
-                        <h3 data-i18n="p3.title">Auditoría Inteligente</h3>
-                        <p data-i18n="p3.desc">Extraigo texto y campos de documentos con OCR y procesamiento de lenguaje para facilitar su revisión en auditorías comerciales.</p>
+                        <h3><span data-i18n="p3.title">Auditoría Inteligente</span></h3>
+                        <p class="summary" data-en="I extract data from documents to speed up commercial audits." hidden>Extraigo datos de documentos para agilizar auditorías comerciales.</p>
+                        <p class="detail" data-i18n="p3.desc">Extraigo texto y campos de documentos con OCR y procesamiento de lenguaje para facilitar su revisión en auditorías comerciales.</p>
+                        <button type="button" class="btn-card" data-open-modal="auditModal" aria-haspopup="dialog" data-i18n="p3.btn">Ver Arquitectura</button>
                     </div>
-                    <div class="case-action"><a href="#" data-open-modal="auditModal" class="btn-card">
-                            <span data-i18n="p3.btn">Ver Arquitectura</span> <i class="fa-solid fa-sitemap"></i>
-                        </a></div>
                 </article>
-                <article class="case-row reveal">
-                    <span class="case-id" aria-hidden="true">06</span>
-                    <div class="case-thumb case-brand"><img src="images/brain_ds_logo.png" alt="Ilustración de marca de Brain DS con un hipopótamo junto al texto del mapeador empresarial sobre fondo blanco" data-i18n-alt="p5.alt" width="1672" height="941" loading="lazy" decoding="async"></div>
-                    <div class="case-story">
-                        <span class="tag" data-i18n="p5.tag">Datos y mapeo de conocimiento</span>
-                        <h3 data-i18n="p5.title">Brain DS</h3>
-                        <p data-i18n="p5.desc">Brain DS organiza fuentes de solo lectura en un grafo local de SQLite para rastrear de dónde viene un requisito de negocio y qué datos lo respaldan.</p>
+                <article class="project-card">
+                    <div class="card-image card-image--brand">
+                        <img src="images/brain_ds_logo.png" alt="Ilustración de marca de Brain DS con un hipopótamo junto al texto del mapeador empresarial sobre fondo blanco"
+                             data-i18n-alt="p5.alt" width="1672" height="941" loading="lazy" decoding="async">
                     </div>
-                    <div class="case-action"><a href="https://github.com/Sechi42/brain_ds" target="_blank" rel="noopener noreferrer" class="btn-card">
-                            <span data-i18n="p5.btn">Ver código</span> <i class="fa-brands fa-github"></i>
-                        </a></div>
+                    <div class="card-content">
+                        <span class="tag" data-i18n="p5.tag">Datos y mapeo de conocimiento</span>
+                        <h3><span data-i18n="p5.title">Brain DS</span></h3>
+                        <p class="summary" data-en="I link business requirements to their data sources in SQLite." hidden>Conecto requisitos de negocio con sus fuentes de datos en SQLite.</p>
+                        <p class="detail" data-i18n="p5.desc">Brain DS organiza fuentes de solo lectura en un grafo local de SQLite para rastrear de dónde viene un requisito de negocio y qué datos lo respaldan.</p>
+                        <a class="btn-card" href="https://github.com/Sechi42/brain_ds" target="_blank" rel="noopener noreferrer">
+                            <span data-i18n="p5.btn">Ver código</span> <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
                 </article>
             </div>
         </div>
     </section>
 
-    <section id="profile" class="profile">
+    <section id="profile" aria-labelledby="career-heading">
         <div class="container">
-            <span class="folio-index" aria-hidden="true">02</span>
-            <h2 class="section-title reveal" data-i18n="profile.title">Trayectoria profesional</h2>
-
-            <div class="profile-layout">
+            <div class="section-heading">
+                <span class="node-index" aria-hidden="true" data-index="02"><svg><use href="#branch"/></svg></span>
+                <h2 id="career-heading" data-i18n="profile.title">Trayectoria profesional</h2>
+            </div>
+            <div class="career workspace">
                 <div class="profile-main">
-                    <ol class="profile-timeline" role="list" data-i18n-aria="profile.timeline.label" aria-label="Experiencia profesional, del rol más reciente al más antiguo">
-
-                        <!-- Current role: subtly dominant panel -->
-                        <li class="profile-entry profile-entry--current reveal">
+                    <p class="lead" data-i18n="hero.text">Cuando no se puede probar todo, ayudo a los equipos a decidir por dónde empezar. Construyo modelos para comparar alternativas y diseño experimentos para distinguir una mejora real de una buena racha.</p>
+                    <ol class="career-path" role="list" data-i18n-aria="profile.timeline.label" aria-label="Experiencia profesional, del rol más reciente al más antiguo">
+                        <li>
                             <div class="profile-entry-head">
                                 <p class="profile-date">
                                     <time datetime="2026-07" data-i18n="profile.date.jul2026">Jul 2026</time>
@@ -172,13 +258,12 @@
                             </div>
                             <h3 class="profile-role" data-i18n="profile.role.finvivir">Científico de Datos</h3>
                             <p class="profile-org" data-i18n="profile.org.finvivir">Finvivir</p>
-                            <ul class="profile-domains" role="list" data-i18n-aria="profile.domains.label" aria-label="Áreas de práctica del rol actual">
+                            <ul class="profile-desc" role="list" data-i18n-aria="profile.domains.label" aria-label="Áreas de práctica del rol actual">
                                 <li data-i18n="profile.finvivir.d1">Análisis espacial en microfinanzas</li>
                             </ul>
                         </li>
 
-                        <!-- Earlier roles: same rail, quieter weight -->
-                        <li class="profile-entry reveal">
+                        <li>
                             <div class="profile-entry-head">
                                 <p class="profile-date">
                                     <time datetime="2024-12" data-i18n="profile.date.dec2024">Dic 2024</time>
@@ -191,7 +276,7 @@
                             <p class="profile-desc" data-i18n="profile.desc.topete">Arquitectura de datos, segmentación con modelos de scoring e inferencia causal aplicada a decisiones operativas.</p>
                         </li>
 
-                        <li class="profile-entry reveal">
+                        <li>
                             <div class="profile-entry-head">
                                 <p class="profile-date">
                                     <time datetime="2024-11" data-i18n="profile.date.nov2024">Nov 2024</time>
@@ -203,7 +288,7 @@
                             <p class="profile-org" data-i18n="profile.org.outlier">Outlier</p>
                         </li>
 
-                        <li class="profile-entry reveal">
+                        <li>
                             <div class="profile-entry-head">
                                 <p class="profile-date">
                                     <time datetime="2023-08" data-i18n="profile.date.aug2023">Ago 2023</time>
@@ -219,19 +304,12 @@
                     </ol>
                 </div>
 
-                <!-- Education + verified credential column. On phones it
-                     follows the experience rail in DOM order; from 1024px it
-                     becomes the adjacent track of .profile-layout. The badge
-                     is the official 600x600 Credly artwork hosted locally, and
-                     the card links to its public verification page. Only the
-                     credential name and that link are asserted: no expiry or
-                     current-status claim is made. -->
-                <aside class="profile-aside" aria-labelledby="profile-aside-title">
-                    <h3 class="profile-aside-title" id="profile-aside-title" data-i18n="profile.aside.title">Formación y credenciales</h3>
+                <aside class="education" aria-labelledby="profile-aside-title">
+                    <h3 id="profile-aside-title" data-i18n="profile.aside.title">Formación y credenciales</h3>
 
                     <ol class="profile-education" role="list" data-i18n-aria="profile.edu.label" aria-label="Formación académica, de la más reciente a la más antigua">
 
-                        <li class="profile-edu-entry profile-edu-entry--current reveal">
+                        <li>
                             <div class="profile-edu-head">
                                 <p class="profile-date">
                                     <time datetime="2025-01" data-i18n="profile.date.jan2025">Ene 2025</time>
@@ -244,7 +322,7 @@
                             <p class="profile-edu-org" data-i18n="profile.edu.org.udeg">Universidad de Guadalajara</p>
                         </li>
 
-                        <li class="profile-edu-entry reveal">
+                        <li>
                             <div class="profile-edu-head">
                                 <p class="profile-date">
                                     <time datetime="2024-02" data-i18n="profile.date.feb2024">Feb 2024</time>
@@ -256,7 +334,7 @@
                             <p class="profile-edu-org" data-i18n="profile.edu.org.tripleten">TripleTen</p>
                         </li>
 
-                        <li class="profile-edu-entry reveal">
+                        <li>
                             <div class="profile-edu-head">
                                 <p class="profile-date">
                                     <time datetime="2019-05" data-i18n="profile.date.may2019">May 2019</time>
@@ -270,7 +348,7 @@
 
                     </ol>
 
-                    <div class="profile-credential reveal">
+                    <div class="credential">
                         <a class="profile-credential-link"
                            href="https://www.credly.com/badges/f769a6ea-52d5-4275-9178-a3cfecdd7b80/linked_in_profile"
                            target="_blank" rel="noopener noreferrer"
@@ -297,16 +375,18 @@
         </div>
     </section>
 
-    <section id="architecture" class="architecture">
-        <div class="container">
-            <span class="folio-index" aria-hidden="true">03</span>
-            <h2 class="section-title reveal" data-i18n="arch.title">Arquitectura de datos</h2>
-            <div class="arch-panel reveal"><div class="arch-brief">
-                <p class="arch-lead" data-i18n="arch.subtitle">Cómo se conectan las fuentes, los procesos de transformación y el servicio que entrega una predicción.</p>
-                <button data-open-modal="archModal" class="btn btn-primary">
-                    <i class="fa-solid fa-network-wired"></i>
+    <section id="architecture" class="architecture" aria-labelledby="architecture-heading">
+        <div class="container exhibit">
+            <div class="exhibit-copy">
+                <span class="node-index" aria-hidden="true" data-index="03"><svg><use href="#branch"/></svg></span>
+                <h2 id="architecture-heading" data-i18n="arch.title">Arquitectura de datos</h2>
+                <p class="lead" data-i18n="arch.subtitle">Cómo se conectan las fuentes, los procesos de transformación y el servicio que entrega una predicción.</p>
+                <button type="button" data-open-modal="archModal" class="btn btn-secondary" aria-haspopup="dialog">
+                    <i class="fa-solid fa-network-wired" aria-hidden="true"></i>
                     <span data-i18n="arch.btn">Ver Diagrama de Sistema</span>
-                </button></div><figure class="cover-figure">
+                </button>
+            </div>
+            <figure class="cover-figure workspace">
             <div class="hero-visual" aria-hidden="true">
                 <div class="hero-parallax">
                     <div class="hero-depth">
@@ -470,43 +550,48 @@
                     <button type="button" class="diagram-toggle" hidden data-i18n="diagram.pause">Pausar diagrama</button>
                 </figcaption>
             </figure>
-            </div>
         </div>
     </section>
 
-    <section class="dashboards atlas-gallery-promo">
-        <div class="container">
-            <div class="gallery-copy">
-                <span class="folio-index" aria-hidden="true">04</span>
-                <h2 class="section-title" data-i18n="dash.title">Galería de datos</h2>
-                <p class="section-subtitle" data-i18n="dash.subtitle">Ventas, pagos y beneficios por región, en una galería de Tableau.</p>
-                <a class="text-action" href="dashboards.html"><span data-i18n="atlas.explore">Abrir la galería</span> ↗</a>
+    <section id="dashboards" class="dashboards" aria-labelledby="gallery-heading">
+        <div class="container exhibit">
+            <div class="exhibit-copy">
+                <span class="node-index" aria-hidden="true" data-index="04"><svg><use href="#branch"/></svg></span>
+                <h2 id="gallery-heading" data-i18n="dash.title">Galería de datos</h2>
+                <p class="lead" data-i18n="dash.subtitle">Ventas, pagos y beneficios por región, en una galería de Tableau.</p>
+                <a class="btn btn-secondary" href="dashboards.html"><span data-i18n="atlas.explore">Abrir la galería</span> ↗</a>
             </div>
-            <a href="dashboards.html" class="gallery-plate">
+            <a href="dashboards.html" class="gallery-plate workspace">
                 <img src="images/dashboard-analytics.webp" alt="Tres paneles analíticos: un gráfico de líneas, una región resaltada en el mapa y un diagrama de dispersión" data-i18n-alt="dash.alt" width="1280" height="800" loading="lazy" decoding="async">
             </a>
         </div>
     </section>
 
-    <section id="contact" class="connect">
-        <div class="container">
-            <span class="folio-index" aria-hidden="true">05</span>
-            <h2 class="section-title reveal" data-i18n="contact.title">¿Qué necesitas decidir?</h2>
-            <p class="section-subtitle reveal" data-i18n="contact.subtitle">Cuéntame qué opciones estás considerando y qué te gustaría saber antes de elegir.</p>
-            <a class="quiet-link contact-cv" download href="utils/Data_Scientist_Sergio_Anaya.pdf"><span data-i18n="atlas.cv">Descargar CV</span> ↓</a>
-            <div class="social-grid">
-                <a href="mailto:sergio.anayads@gmail.com" data-compose class="social-card gmail reveal">
-                    <i class="fa-solid fa-envelope"></i>
+    <section id="contact" aria-labelledby="contact-heading">
+        <div class="container workspace contact-panel">
+            <svg class="rim-trace rim-trace--end" aria-hidden="true"><use href="#edge"/></svg>
+            <div>
+                <span class="node-index" aria-hidden="true" data-index="05"><svg><use href="#branch"/></svg></span>
+                <h2 id="contact-heading" data-i18n="contact.title">¿Qué necesitas decidir?</h2>
+                <p class="lead" data-i18n="contact.subtitle">Cuéntame qué opciones estás considerando y qué te gustaría saber antes de elegir.</p>
+                <div class="cta-buttons">
+                    <a class="btn btn-primary" download href="utils/Data_Scientist_Sergio_Anaya.pdf"><span data-i18n="atlas.cv">Descargar CV</span> ↓</a>
+                    <a class="btn btn-secondary" href="mailto:sergio.anayads@gmail.com" data-en="Copy email">Copiar correo</a>
+                </div>
+            </div>
+            <div class="contact-links">
+                <a href="mailto:sergio.anayads@gmail.com" data-compose class="social-card gmail">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                     <span data-i18n="contact.mail">Escríbeme por correo</span>
                     <p>sergio.anayads@gmail.com</p>
                 </a>
-                <a href="https://www.linkedin.com/in/sergio-anaya-sanchez/" target="_blank" class="social-card linkedin reveal reveal-d1">
-                    <i class="fa-brands fa-linkedin"></i>
+                <a href="https://www.linkedin.com/in/sergio-anaya-sanchez/" target="_blank" rel="noopener noreferrer" class="social-card linkedin">
+                    <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
                     <span>LinkedIn</span>
                     <p data-i18n="contact.li">Experiencia y trayectoria</p>
                 </a>
-                <a href="https://github.com/Sechi42" target="_blank" class="social-card github reveal reveal-d2">
-                    <i class="fa-brands fa-github"></i>
+                <a href="https://github.com/Sechi42" target="_blank" rel="noopener noreferrer" class="social-card github">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
                     <span>GitHub</span>
                     <p data-i18n="contact.gh">Proyectos y código público</p>
                 </a>
@@ -517,10 +602,44 @@
     </main>
     <footer>
         <div class="container">
-            <img src="images/logo.png" alt="SAS Logo" class="footer-logo">
+            <img src="images/logo.png" alt="" width="42" height="42" loading="lazy">
             <p data-i18n="footer.copy">© 2026 Sergio Anaya Sánchez. Todos los derechos reservados.</p>
+            <a href="#inicio" data-en="Back to top ↑">Volver arriba ↑</a>
         </div>
     </footer>
+
+    <dialog id="portfolio-dialog" aria-labelledby="search-title">
+        <div class="sheet">
+            <button type="button" class="sheet-close" aria-label="Cerrar" data-i18n-aria="modal.close">&times;</button>
+            <div id="search-panel" hidden>
+                <h2 id="search-title" data-en="Search the portfolio">Buscar en el portafolio</h2>
+                <input type="search" id="portfolio-query" autocomplete="off" aria-labelledby="search-title"
+                       placeholder="Proyecto, tecnología o sección…" data-placeholder-en="Project, technology or section…">
+                <div id="search-results" aria-live="polite"></div>
+            </div>
+            <div id="lab-panel" hidden>
+                <h2 id="lab-title" data-en="Visual lab">Laboratorio visual</h2>
+                <p data-en="Choose how the nodes around the Sechi42 cloud connect.">Elige cómo se conectan los nodos que rodean la nube de Sechi42.</p>
+                <button type="button" data-mode="neural" data-en="Neural network · Signals between layers">Red neuronal · Señales entre capas</button>
+                <button type="button" data-mode="agents" data-en="Agents · Network coordination">Agentes · Coordinación en red</button>
+                <button type="button" data-mode="graph" data-en="GraphRAG · Entities and relationships">GraphRAG · Entidades y relaciones</button>
+                <div class="lab-links">
+                    <a href="#architecture" data-i18n="arch.title">Arquitectura de datos</a>
+                    <a href="supermercados.html" data-i18n="lab.open">Probar el simulador</a>
+                    <a href="dashboards.html" data-i18n="dash.title">Galería de datos</a>
+                </div>
+            </div>
+            <div id="project-panel" hidden>
+                <span class="tag"></span>
+                <h2 id="project-title" tabindex="-1"></h2>
+                <p></p>
+                <div class="project-actions">
+                    <div id="project-action"></div>
+                    <button type="button" class="btn-card" id="next-project" data-en="Next project →">Siguiente proyecto →</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
 
     <!-- Modal: Auditoría Inteligente -->
     <div id="auditModal" class="modal" data-modal-key="modal.audit.title" role="dialog" aria-modal="true" aria-labelledby="auditModalTitle" aria-hidden="true">
@@ -569,7 +688,7 @@
 
     <!-- Floating CTA -->
     <div id="floatingCta" class="floating-cta" inert aria-hidden="true">
-        <a href="#contact" class="floating-cta-btn">
+        <a href="#contact" class="floating-cta-btn" data-i18n-aria="fcta.label" aria-label="Contáctame">
             <i class="fa-solid fa-envelope"></i>
             <span class="cta-label" data-i18n="fcta.label">Contáctame</span>
         </a>
@@ -578,6 +697,8 @@
     <!-- Toast notification -->
     <div id="toast" class="toast" data-i18n="toast.email">Email copiado al portapapeles</div>
 
+    <script type="module" src="neural-scene.js"></script>
+    <script type="module" src="neural-portfolio.js"></script>
     <script type="module" src="app.js?v=atlas-1"></script>
 </body>
 </html>
